@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Docs
+
+- Show the pane-balancing shortcut up front and add a measured local tmux example to Quick start.
+
 ### Fixed
 
 - **tmux control-mode notifications and viewer actions stay out of the macOS

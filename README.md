@@ -1,62 +1,39 @@
+<!-- Witty: README landing and shortcut demonstration. -->
+
 <p align="center">
-  <img src="macos/Assets.xcassets/AppIconImage.imageset/macOS-AppIcon-256px-128pt@2x.png" width="128" alt="The Witty icon: a four-leaf clover on warm paper" />
+  <img src="macos/Assets.xcassets/AppIconImage.imageset/macOS-AppIcon-256px-128pt@2x.png" width="76" alt="" />
 </p>
 
 <h1 align="center">Witty</h1>
 
 <p align="center">
-  <b>Mac shortcuts that know when you're in tmux.</b>
+  <strong>Balance Witty splits and tmux panes with the same Mac shortcut.</strong>
   <br />
-  Witty is a fork of <a href="https://github.com/ghostty-org/ghostty">Ghostty</a> in which one key
-  can do one thing at your shell and another inside tmux, on your Mac or over SSH.
+  Witty is a macOS terminal based on <a href="https://github.com/ghostty-org/ghostty">Ghostty</a>.
 </p>
 
 <p align="center">
   <a href="https://github.com/scamai/witty/releases/latest"><img src="images/witty/download-macos.svg" width="260" alt="Download Witty for macOS" /></a>
   <br />
-  <sub>Free and open source (MIT) · one universal app for Apple silicon and Intel · macOS 13 or later · signed and notarized</sub>
+  <sub>macOS 13 or later · Apple silicon and Intel · signed and notarized · MIT</sub>
   <br />
-  <sub>Witty is an independent open-source project of Reality Inc. It is not affiliated with or endorsed by the Ghostty project.</sub>
+  <strong><a href="#quick-start">Try the pane shortcut</a></strong> ·
+  <a href="#tmux-over-ssh">Set up tmux over SSH</a>
 </p>
 
 <p align="center">
-  <a href="docs/witty-install.md">Install guide</a> ·
-  <a href="docs/witty-altscreen.md">The <code>altscreen:</code> prefix</a> ·
-  <a href="docs/witty-remote-workflow.md">tmux over SSH</a> ·
-  <a href="FORK.md">Differences from Ghostty</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <img src="images/witty/one-key-two-jobs.svg" width="636" alt="Illustration: the same shortcut balances Witty splits at the shell and tmux panes once tmux is set up." />
 </p>
 
-<p align="center">
-  <img src="images/witty/one-key-two-jobs.svg" width="760" alt="Illustration: pressing cmd+ctrl+= at your shell evens out Witty's own split panes; pressing the same key inside tmux evens out tmux's panes instead, locally or over SSH, after the tmux and shell setup on each machine where you run tmux." />
-</p>
-<!-- HERO: replace or follow the illustration with a real 6-10 s screen recording from a Mac:
-     one Witty window, two uneven Witty splits; press cmd+ctrl+= (key overlay on screen) and they
-     even out; then `ssh host -t 'tmux new -A -s main'`, make three uneven tmux panes, press the
-     same key and the tmux panes even out. Upload the MP4 through the GitHub web editor (a
-     user-attachments URL) so it plays inline; a release-asset link renders as a plain link.
-     Add a PNG poster and the caption "One key, two jobs (8 s)". -->
+- **Balance the panes in front of you.** Press `cmd+ctrl+=` at the shell or inside a configured
+  tmux session. In a [measured local tmux example](#measured-tmux-example), panes went
+  from 79/20 to 49/50 columns.
+- **Give a key a tmux-specific action.** Add the [`altscreen:` prefix](docs/witty-altscreen.md)
+  to a binding. The [built-in keys](#the-keys) include `cmd+left` for jumping to the line start.
+- **Keep your Ghostty setup.** Witty runs alongside Ghostty and can copy its config on first launch.
+  See the [differences from Ghostty](FORK.md) and the [install guide](docs/witty-install.md).
 
-With a few lines of tmux and shell setup on each machine where you run tmux
-([Quick start](#quick-start)):
-
-- **One shortcut evens out whichever panes you are looking at.** `cmd+ctrl+=` balances Witty's own
-  splits at your shell, and tmux's panes inside tmux.
-- **`cmd+left` jumps to the start of the line inside tmux too,** even if your tmux prefix is
-  `C-a` (Ctrl-A). bash handles Home out of the box; zsh may need one `bindkey` line
-  ([The keys](#the-keys)).
-- **Any key can learn a second job.** Put `altscreen:` (named after the terminal's alternate
-  screen, which tmux draws on) in front of a keybind and it applies only inside tmux. Everywhere
-  else the key keeps its normal binding, so you lose nothing.
-- **Works the same over SSH.** The "tmux is here" signal travels with tmux's own output, so a tmux
-  session on a server counts too.
-- **Almost everything else is Ghostty.** The same native macOS app, Metal renderer, splits, tabs,
-  themes and config format, merged from upstream regularly. Witty installs next to Ghostty and, if
-  it has no config of its own yet, copies your Ghostty config on first launch without changing
-  Ghostty's files.
-
-Until you add the tmux setup, every key does exactly what it does in Ghostty. If you never use
-tmux, plain Ghostty will serve you just as well.
+Witty is an independent open-source project of Reality Inc. It is not affiliated with or endorsed by the Ghostty project.
 
 **Contents:** [Install](#install) · [Quick start](#quick-start) · [The keys](#the-keys) ·
 [Make your own](#make-your-own) · [tmux over SSH](#tmux-over-ssh) · [FAQ](#faq) ·
@@ -140,12 +117,12 @@ byte in place of `\x01` ([caveats](docs/witty-altscreen.md#caveats)).
 keybind = altscreen:super+ctrl+equal=text:\x01E
 ```
 
-**4. Check it.** In Witty, start `tmux`, on your Mac or after `ssh` to a server where you did
-steps 1 and 2 (no tmux on your Mac? `brew install tmux`). If tmux on the server reports
-`missing or unsuitable terminal: xterm-ghostty`, first copy the terminfo entry as shown in
-[tmux over SSH](#tmux-over-ssh). Run `tmux split-window -h -l 20` to open a narrow pane, then
-press `cmd+ctrl+=`: tmux evens the two panes out. Leave tmux, and the same key evens out Witty's
-own splits (`cmd+d` makes one).
+<!-- Witty: local and remote shortcut checks. -->
+
+**4. Try it locally.** In Witty, start `tmux` (if needed, install it with `brew install tmux`).
+Run `tmux split-window -h -l 20` to make one pane narrow. Press `cmd+ctrl+=` to balance the panes. To try the same key at the shell,
+detach from tmux, split Witty with `cmd+d`, then press `cmd+ctrl+=` again. The
+[remote setup](#tmux-over-ssh) covers the same workflow on a server.
 
 If nothing happens, run `printf '\033Ptmux;\033\033[?8771h\033\\'` in that pane and press the key
 again. If it works now, your hooks aren't loaded: open a new shell, or source your tmux config
@@ -155,6 +132,17 @@ that `tmux show -g allow-passthrough` prints `allow-passthrough on`.
 Why two hooks: the shell hook turns the keys on at each prompt, and the tmux hook turns them back
 on when you re-attach (`tmux new -A`), where no new prompt is drawn. How the signal works:
 [docs/witty-altscreen.md](docs/witty-altscreen.md#gating-on-real-tmux-not-just-the-alternate-screen).
+
+<!-- Witty: measured local example. -->
+
+### Measured tmux example
+
+<img src="images/witty/tmux-pane-trial.png" width="720" alt="Measured tmux pane widths: left and right are 79 and 20 columns before the binding bytes, then 49 and 50 columns after." />
+
+The local trial sent the released Witty 0.3.0 binding's bytes (`Ctrl-b`, then `E`) to a
+tmux 3.5a client on a 100-column terminal. The divider occupies one column. The chart
+measures the tmux response to those bytes. The interactive check above exercises the
+Mac shortcut.
 
 ## The keys
 

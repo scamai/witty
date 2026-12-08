@@ -23,7 +23,7 @@ caveats you should know.
 
 ## Try the pane shortcut
 
-With `tmux` installed and Witty's default keybindings active, open a fresh
+With tmux 3.2 or later installed and Witty's default keybindings active, open a fresh
 Witty window and paste this at a zsh or Bash prompt. The trial opens two uneven
 panes on its own temporary socket with an empty tmux configuration.
 

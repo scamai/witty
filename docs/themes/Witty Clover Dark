@@ -1,0 +1,24 @@
+# Witty Clover Dark
+background = #10221A
+foreground = #E8EFE4
+cursor-color = #A7E8AC
+cursor-text = #10221A
+selection-background = #4A7655
+selection-foreground = #F8F9EB
+
+palette = 0=#839286
+palette = 1=#F19291
+palette = 2=#88CA8C
+palette = 3=#DDB975
+palette = 4=#8CB7E4
+palette = 5=#D0A4CE
+palette = 6=#79C4B7
+palette = 7=#DCE5D8
+palette = 8=#A9B8AC
+palette = 9=#FFB1AA
+palette = 10=#ADE9AC
+palette = 11=#F6D594
+palette = 12=#B1D1FA
+palette = 13=#EAC4E9
+palette = 14=#A0E2D6
+palette = 15=#F7F6E9

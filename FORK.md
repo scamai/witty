@@ -89,7 +89,7 @@ screen, and otherwise falls back to the binding it replaced. See
 | `src/build/Config.zig` | Build options `-Dmacos-sign-identity`, `-Dmacos-update-feed-url`, `-Dmacos-update-public-ed-key`, with `WITTY_*` environment defaults. |
 | `src/cli/help.zig`, `src/main_ghostty.zig` | CLI help says `open -na Witty.app`. |
 | `macos/Sources/App/MainMenu.xib`, the window `.xib` files in `macos/Sources/Features/Terminal/Window Styles/`, `macos/Sources/Features/QuickTerminal/QuickTerminal.xib`, `TitlebarTabsVenturaTerminalWindow.swift`, `TitlebarTabsTahoeTerminalWindow.swift`, `BaseTerminalController.swift`, `SurfaceView_AppKit.swift` | The app names itself Witty in its menus (About, Hide, Quit, Help, "Make Witty the Default Terminal") and in the default window title, `🍀 Witty`. A window or tab with no title shows `🍀` where upstream shows `👻`. |
-| `macos/Sources/Features/About/AboutView.swift`, `CyclingIconView.swift` | The About window says Witty. Its GitHub button and version link open `scamai/witty` and the `witty-v<version>` release; Docs still opens ghostty.org. |
+| `macos/Sources/Features/About/AboutView.swift`, `CyclingIconView.swift` | About Witty describes the default pane-balancing shortcut at the shell and inside configured tmux, with a link to the setup guide. GitHub and version links open Witty's repository and release, and Ghostty Docs opens ghostty.org. |
 | `macos/Sources/App/AppDelegate.swift`, `main.swift`, `Helpers/UntrustedURLAlert.swift`, `Features/Terminal/ErrorView.swift`, `TerminalView.swift`, `App Intents/GhosttyIntentError.swift`, `IntentPermission.swift`, `AppleScript/AppDelegate+AppleScript.swift`, `Update/UpdatePopoverView.swift`, `Command Palette/TerminalCommandPalette.swift` | Alerts, errors and prompts say Witty. |
 | `macos/Ghostty.sdef` | The AppleScript dictionary's title and descriptions say Witty. Its terms, four-letter codes and Cocoa classes are upstream's, so existing scripts keep working. |
 | `images/Ghostty.icon/`, `images/witty-icon-src/`, `macos/Assets.xcassets/AppIconImage.imageset/`, `macos/Assets.xcassets/Custom Icon/CustomIconGhost.imageset/`, `macos/Assets.xcassets/Alternate Icons/*` | Witty's four-leaf-clover icon, with dark and monochrome appearance specialisations, and eight clover alternates under upstream's `macos-icon` theme names. `images/witty-icon-src/draw_clover.swift` generates all of it. Upstream's CRT frame layers, ghost glyph and ghost alternates are removed. The file keeps the name `Ghostty.icon` only because the Xcode project's app-icon name is `Ghostty`. On an upstream icon change, keep Witty's side. |
@@ -180,9 +180,10 @@ All Witty-only files.
 | `README.md` | Witty's README, a landing page for the macOS app. It links to Ghostty's README upstream instead of keeping a copy. |
 | `FORK.md` | This file. |
 | `CHANGELOG.md` | Witty's changes on top of upstream. |
-| `docs/witty-altscreen.md` | The `altscreen:` prefix and the tmux setup it needs. |
+| `docs/witty-altscreen.md` | The `altscreen:` prefix, an isolated tmux trial, and the tmux setup the prefix needs. |
 | `docs/witty-remote-workflow.md` | The persistent remote-dev setup with tmux, moved out of the README, plus the note for Windows users. |
 | `docs/witty-install.md` | Download, first launch and the Ghostty config import, living next to Ghostty, updates, the `ghostty` CLI, upgrading from v0.1.x, platform support and building from source, moved out of the README. |
+| `docs/themes/` | Optional Witty Clover Light and Witty Clover Dark terminal palettes with user installation instructions. |
 | `images/witty/` | The README's shortcut illustration, local tmux pane-width chart and macOS download button. |
 | `LICENSE` | Ghostty's MIT notice unchanged, plus `Copyright (c) 2026 Reality Inc.` for Witty's modifications. |
 

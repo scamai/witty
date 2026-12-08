@@ -10,6 +10,7 @@ caveats you should know.
 
 ## Contents
 
+- [Try the pane shortcut](#try-the-pane-shortcut)
 - [Background: the two screens](#background-the-two-screens)
 - [Syntax](#syntax)
 - [Fallback semantics](#fallback-semantics)
@@ -19,6 +20,39 @@ caveats you should know.
 - [Gating on real tmux](#gating-on-real-tmux-not-just-the-alternate-screen)
 - [Caveats](#caveats)
 - [Examples](#examples)
+
+## Try the pane shortcut
+
+With `tmux` installed and Witty's default keybindings active, open a fresh
+Witty window and paste this at a zsh or Bash prompt. The trial opens two uneven
+panes on its own temporary socket with an empty tmux configuration.
+
+```sh
+(
+  trial=$(mktemp -d /tmp/witty-tmux.XXXXXX) || exit 1
+  trap '
+    tmux -S "$trial/socket" kill-server 2>/dev/null || :
+    rm -f "$trial/socket" "$trial/socket.lock"
+    rmdir "$trial"
+  ' EXIT
+  trap 'exit 1' HUP INT TERM
+
+  tmux -S "$trial/socket" -f /dev/null \
+    new-session -d -x - -y - -s witty-trial /bin/zsh -f \; \
+    set -as terminal-overrides ',*:smcup=\E[?1049h\E[?8771h' \; \
+    split-window -h -l 20% -t witty-trial /bin/zsh -f \; \
+    attach-session -t witty-trial
+)
+```
+
+1. Press **⌘+Control+=** using the physical US `=` key position. The pane
+   widths differ by at most one column. In a 100-column window, the panes use
+   49 and 50 columns and the divider uses one column.
+2. Press **Ctrl+b**, then **d**, to return to your shell and remove the trial
+   server and socket.
+
+This trial was verified with tmux 3.8. For everyday tmux sessions, see
+[Gating on real tmux](#gating-on-real-tmux-not-just-the-alternate-screen).
 
 ## Background: the two screens
 

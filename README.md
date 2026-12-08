@@ -74,8 +74,12 @@ pass the signal through.
 
 ```tmux
 set -g allow-passthrough on
-set-hook -g client-attached 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
+set-hook -g 'client-attached[8771]' 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
 ```
+
+Add the indexed hook after any unindexed `client-attached` definitions. If
+`tmux show-hooks -g` lists `client-attached[8771]` for another hook, choose a
+free index.
 
 **2. Have your shell announce tmux at every prompt.** For zsh, add this to `~/.zshrc`, then open
 a new shell:

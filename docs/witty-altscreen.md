@@ -241,7 +241,9 @@ set -g allow-passthrough on
 # — without this the keybinds go dead until the next Enter. The hook writes
 # ?8771h straight to the attaching client's tty (raw, not passthrough-wrapped,
 # since it bypasses tmux), and fires after tmux's smcup so it survives the clear.
-set-hook -g client-attached 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
+# Place this after any unindexed client-attached definitions. Check tmux
+# show-hooks -g and choose a free index if 8771 is already in use.
+set-hook -g 'client-attached[8771]' 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
 ```
 
 Then have your shell announce tmux on every prompt. For zsh:

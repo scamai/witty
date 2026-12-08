@@ -183,7 +183,7 @@ All Witty-only files.
 | `docs/witty-altscreen.md` | The `altscreen:` prefix and the tmux setup it needs. |
 | `docs/witty-remote-workflow.md` | The persistent remote-dev setup with tmux, moved out of the README, plus the note for Windows users. |
 | `docs/witty-install.md` | Download, first launch and the Ghostty config import, living next to Ghostty, updates, the `ghostty` CLI, upgrading from v0.1.x, platform support and building from source, moved out of the README. |
-| `images/witty/` | The README's hero illustration (`one-key-two-jobs.svg`, a diagram, not a screenshot) and its Download button (`download-macos.svg`). |
+| `images/witty/` | The README's shortcut illustration, local tmux pane-width chart and macOS download button. |
 | `LICENSE` | Ghostty's MIT notice unchanged, plus `Copyright (c) 2026 Reality Inc.` for Witty's modifications. |
 
 ### Community files

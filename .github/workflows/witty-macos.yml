@@ -131,12 +131,47 @@ jobs:
           msgfmt --version | head -n 1
 
       # With no version given, setup-zig installs minimum_zig_version from
-      # build.zig.zon and checks its signature. It also caches Zig's global
-      # cache, into which it moves the local cache, between runs.
+      # build.zig.zon and checks its signature; on a self-hosted runner it
+      # keeps the install in the runner's tool cache. Its GitHub cache of
+      # Zig's global cache is off: since 2026-12-18 the Mac's internet is a
+      # 5G gateway, where restoring the ~0.5 GB cache crawled at 0.1 MB/s
+      # and timed out, and saving it would push it up a 2-3 Mbit/s uplink.
+      # The next step keeps the global cache on the Mac's own disk instead.
       - name: Install Zig
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
-          cache-size-limit: 6144
+          use-cache: false
+
+      # setup-zig points both caches at the workspace, which the runner's
+      # cleanup prunes. Fetched packages go to a cache in the runner user's
+      # home that outlives the checkout, so each dependency is downloaded
+      # once. Above 6 GiB the build outputs are dropped and the packages kept.
+      - name: Persistent Zig cache
+        run: |
+          dir="$HOME/.cache/zig-witty"
+          mkdir -p "$dir"
+          if [ "$(du -sm "$dir" | cut -f1)" -gt 6144 ]; then
+            echo "::notice::Zig cache over 6 GiB; removing build outputs, keeping packages"
+            rm -rf "$dir/o" "$dir/h" "$dir/z" "$dir/tmp"
+          fi
+          echo "ZIG_GLOBAL_CACHE_DIR=$dir" >> "$GITHUB_ENV"
+          echo "ZIG_LOCAL_CACHE_DIR=$GITHUB_WORKSPACE/.zig-cache" >> "$GITHUB_ENV"
+          du -sh "$dir"
+
+      # Fetch every dependency, lazy ones included, before the build, and
+      # retry: the 5G gateway's IPv4 address is carrier-grade NAT shared with
+      # other customers, and codeberg.org answered it 429 Too Many Requests
+      # on every try on 2026-12-20 (IPv6 got 200). A package already in the
+      # persistent cache is not downloaded again.
+      - name: Fetch Zig packages
+        run: |
+          for attempt in 1 2 3 4; do
+            zig build --fetch=all && exit 0
+            echo "::warning::zig build --fetch=all failed (attempt $attempt of 4)"
+            [ "$attempt" -lt 4 ] && sleep $((attempt * 60))
+          done
+          echo "::error::Could not fetch the Zig packages. A codeberg.org package can be added by hand over IPv6: curl -6 -o pkg.tar.gz <url>, then zig fetch --global-cache-dir ~/.cache/zig-witty pkg.tar.gz (in the checkout)"
+          exit 1
 
       - name: Zig version and free disk
         run: |

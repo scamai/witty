@@ -7,6 +7,7 @@ struct AboutView: View {
     // Ghostty's, which document everything but the altscreen: prefix.
     private let githubURL = URL(string: "https://github.com/scamai/witty")
     private let docsURL = URL(string: "https://ghostty.org/docs")
+    private let tmuxSetupURL = URL(string: "https://github.com/scamai/witty#quick-start")
 
     /// Read the commit from the bundle.
     private var build: String? { Bundle.main.infoDictionary?["CFBundleVersion"] as? String }
@@ -73,24 +74,24 @@ struct AboutView: View {
         }
     }
 
+    // Witty: put the fork's default pane shortcut and setup guide in About.
     var body: some View {
-        VStack(alignment: .center) {
-            CyclingIconView()
+        VStack(spacing: 18) {
+            VStack(spacing: 5) {
+                CyclingIconView()
 
-            VStack(alignment: .center, spacing: 32) {
-                VStack(alignment: .center, spacing: 8) {
-                    Text("Witty")
-                        .bold()
-                        .font(.title)
-                    Text("A Ghostty fork with\naltscreen-aware keybindings.")
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .font(.caption)
-                        .tint(.secondary)
-                        .opacity(0.8)
-                }
-                .textSelection(.enabled)
+                Text("Witty")
+                    .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text("A macOS terminal based on Ghostty.")
+                    .font(.callout)
+                    .multilineTextAlignment(.center)
+            }
+            .textSelection(.enabled)
 
+            paneShortcut
+
+            VStack(spacing: 10) {
                 VStack(spacing: 2) {
                     switch versionConfig {
                     case .stable(let version):
@@ -110,11 +111,10 @@ struct AboutView: View {
                         PropertyRow(label: "Commit", text: commit, url: url)
                     }
                 }
-                .frame(maxWidth: .infinity)
 
                 HStack(spacing: 8) {
                     if let url = docsURL {
-                        Button("Docs") {
+                        Button("Ghostty Docs") {
                             openURL(url)
                         }
                     }
@@ -129,18 +129,75 @@ struct AboutView: View {
                     Text(copy)
                         .font(.caption)
                         .textSelection(.enabled)
-                        .tint(.secondary)
-                        .opacity(0.8)
                         .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
                 }
             }
-            .frame(maxWidth: .infinity)
         }
         .padding(.top, 8)
-        .padding(32)
-        .frame(minWidth: 256)
+        .padding(24)
+        .frame(minWidth: 368, idealWidth: 392)
         .background(VisualEffectBackground(material: .underWindowBackground).ignoresSafeArea())
+    }
+
+    private var paneShortcut: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Label("Balance panes", systemImage: "rectangle.split.2x1")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+
+                Spacer(minLength: 8)
+
+                HStack(spacing: 6) {
+                    Text("Default")
+                        .font(.caption)
+
+                    Text("⌘⌃=")
+                        .font(.system(.callout, design: .monospaced).weight(.semibold))
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 6))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary)
+                        }
+                }
+                .accessibilityRepresentation {
+                    Text("Default shortcut: Command, Control, Equals")
+                }
+            }
+
+            VStack(spacing: 6) {
+                shortcutBehavior("At the shell", action: "Balance Witty splits")
+                shortcutBehavior("Inside configured tmux", action: "Balance tmux panes")
+            }
+
+            if let tmuxSetupURL {
+                Divider()
+                Link("Set Up tmux", destination: tmuxSetupURL)
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityHint("Opens the Witty tmux setup guide in your browser")
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .font(.callout)
+        .padding(14)
+        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12).strokeBorder(.quaternary)
+        }
+    }
+
+    private func shortcutBehavior(_ context: LocalizedStringKey, action: LocalizedStringKey) -> some View {
+        HStack(spacing: 8) {
+            Text(context)
+
+            Spacer(minLength: 8)
+
+            Text(action)
+                .fontWeight(.medium)
+                .multilineTextAlignment(.trailing)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private struct PropertyRow: View {

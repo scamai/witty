@@ -1,37 +1,37 @@
 <!-- Witty: README landing and shortcut demonstration. -->
 
-<p align="center">
-  <img src="macos/Assets.xcassets/AppIconImage.imageset/macOS-AppIcon-256px-128pt@2x.png" width="76" alt="" />
-</p>
-
-<h1 align="center">Witty</h1>
-
-<p align="center">
-  <strong>Balance Witty splits and tmux panes with the same Mac shortcut.</strong>
-  <br />
-  Witty is a macOS terminal based on <a href="https://github.com/ghostty-org/ghostty">Ghostty</a>.
-</p>
+<h1 align="center">
+  <img src="macos/Assets.xcassets/AppIconImage.imageset/macOS-AppIcon-256px-128pt@2x.png" width="44" height="44" valign="middle" alt="" />
+  Witty
+</h1>
 
 <p align="center">
-  <a href="https://github.com/scamai/witty/releases/latest"><img src="images/witty/download-macos.svg" width="260" alt="Download Witty for macOS" /></a>
-  <br />
-  <sub>macOS 13 or later · Apple silicon and Intel · signed and notarized · MIT</sub>
-  <br />
-  <strong><a href="#quick-start">Try the pane shortcut</a></strong> ·
-  <a href="#tmux-over-ssh">Set up tmux over SSH</a>
+  <strong>One Mac shortcut balances Witty splits and tmux panes.</strong><br />
+  A macOS terminal based on <a href="https://github.com/ghostty-org/ghostty">Ghostty</a>.
 </p>
 
 <p align="center">
-  <img src="images/witty/one-key-two-jobs.svg" width="636" alt="Illustration: the same shortcut balances Witty splits at the shell and tmux panes once tmux is set up." />
+  <a href="https://github.com/scamai/witty/releases/latest"><img src="images/witty/download-macos.svg" width="235" height="47" alt="Download Witty for macOS" /></a><br />
+  <sub>macOS 13+ · Apple silicon &amp; Intel · Notarized</sub>
 </p>
 
-- **Balance the panes in front of you.** Press `cmd+ctrl+=` at the shell or inside a configured
-  tmux session. In a [measured local tmux example](#measured-tmux-example), panes went
-  from 79/20 to 49/50 columns.
-- **Give a key a tmux-specific action.** Add the [`altscreen:` prefix](docs/witty-altscreen.md)
-  to a binding. The [built-in keys](#the-keys) include `cmd+left` for jumping to the line start.
-- **Keep your Ghostty setup.** Witty runs alongside Ghostty and can copy its config on first launch.
-  See the [differences from Ghostty](FORK.md) and the [install guide](docs/witty-install.md).
+<p align="center">
+  <strong><a href="docs/witty-altscreen.md#try-the-pane-shortcut">Try the shortcut</a></strong> ·
+  <a href="#quick-start">Set up tmux</a>
+</p>
+
+<p align="center">
+  <img src="images/witty/one-key-two-jobs.svg" width="768" alt="Before-and-after diagram. Command-Control-Equals balances Witty splits at the shell and tmux panes inside a configured session." /><br />
+  <sub>Illustration · <a href="#measured-tmux-example">Local tmux trial</a></sub>
+</p>
+
+- **Use Witty over SSH.** [Configure tmux on the remote host](#tmux-over-ssh) to use
+  the same shortcuts there.
+- **Make shortcuts your own.** Start with [the built-in keys](#the-keys), or use the
+  [`altscreen:` prefix](docs/witty-altscreen.md) to give a key a tmux-specific action.
+- **Bring your Ghostty config.** Witty runs alongside Ghostty and can
+  [copy your settings on first launch](docs/witty-install.md#first-launch-and-your-ghostty-config).
+  Add the optional [Clover light and dark themes](docs/themes/README.md).
 
 Witty is an independent open-source project of Reality Inc. It is not affiliated with or endorsed by the Ghostty project.
 
@@ -74,8 +74,12 @@ pass the signal through.
 
 ```tmux
 set -g allow-passthrough on
-set-hook -g client-attached 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
+set-hook -g 'client-attached[8771]' 'run-shell -b "printf \"\\033[?8771h\" > #{client_tty}"'
 ```
+
+Add the indexed hook after any unindexed `client-attached` definitions. If
+`tmux show-hooks -g` lists `client-attached[8771]` for another hook, choose a
+free index.
 
 **2. Have your shell announce tmux at every prompt.** For zsh, add this to `~/.zshrc`, then open
 a new shell:
@@ -153,6 +157,10 @@ Ghostty and Witty.
 | ------------ | -------------------- | --------------------------------- | --------------------------- |
 | `cmd+ctrl+=` | Evens out the splits | tmux's panes stay as they are     | tmux evens out its panes    |
 | `cmd+left`   | Start of line        | Swallowed if your prefix is `C-a` | Sends Home, past any prefix |
+
+The `cmd+ctrl+=` label uses the US keyboard layout. At the shell, Witty matches the `=`
+character. In tmux, it matches the physical US `=` key position.
+[Customize the bindings](#make-your-own) if those keys differ on your layout.
 
 - "Inside tmux" covers whatever runs in the pane, Claude Code included. Neovim, `less` or `htop`
   running on their own never trigger the second job.

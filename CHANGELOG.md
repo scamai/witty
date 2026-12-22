@@ -8,9 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **Witty Clover terminal themes.** Install the optional [light and dark
+  palettes](docs/themes/README.md) and use them as an appearance pair.
+
+### Changed
+
+- **Find the default pane shortcut in About Witty.** See what ⌘⌃= does at
+  the shell and in configured tmux, and open tmux setup from the same window.
+
 ### Docs
 
-- Show the pane-balancing shortcut up front and add a measured local tmux example to Quick start.
+- Show both pane-balancing actions in the README and put the download and tmux
+  setup links up front. Quick start includes a measured local tmux example.
+- [Try the pane shortcut](docs/witty-altscreen.md#try-the-pane-shortcut) in a
+  temporary tmux session before setting up permanent hooks.
 
 ### Fixed
 

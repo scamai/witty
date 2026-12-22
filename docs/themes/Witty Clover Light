@@ -1,0 +1,24 @@
+# Witty Clover Light
+background = #F7F3E8
+foreground = #20392A
+cursor-color = #24613D
+cursor-text = #F7F3E8
+selection-background = #397654
+selection-foreground = #FCFAF2
+
+palette = 0=#344538
+palette = 1=#972F3C
+palette = 2=#27643D
+palette = 3=#77530B
+palette = 4=#315891
+palette = 5=#7B4177
+palette = 6=#21646A
+palette = 7=#4F5D50
+palette = 8=#5A675C
+palette = 9=#AD3B45
+palette = 10=#36754B
+palette = 11=#875E14
+palette = 12=#3E64A6
+palette = 13=#894C84
+palette = 14=#2B7075
+palette = 15=#627066
